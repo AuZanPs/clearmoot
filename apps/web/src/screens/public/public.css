@@ -1,0 +1,144 @@
+/* Shared by the public screens. */
+
+.page-state {
+  padding-block: clamp(64px, 10vw, 120px) 40px;
+}
+.page-state--bare {
+  padding-block: 40px 24px;
+}
+.page-state__title {
+  margin-top: 8px;
+  text-wrap: balance;
+}
+.page-state__body {
+  margin-top: 14px;
+  max-width: 56ch;
+}
+.page-state__actions {
+  margin-top: 28px;
+  gap: 10px;
+}
+
+/* Display type for public pages: Inter, heavy and tight, like the homepage. */
+.pub-display {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(36px, 5.4vw, 68px);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.pub-heading {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.pub-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.pub-kicker::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--lamp);
+}
+
+/* A quiet, centered page for paper artifacts (ticket, report). */
+.paper-page {
+  min-height: 100dvh;
+  background: var(--bg-deep);
+  padding: max(12px, env(safe-area-inset-top)) var(--page-pad) 72px;
+}
+.paper-page__inner {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+.paper-page__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sm);
+  min-height: 56px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.paper-page__top .brand {
+  min-height: 44px;
+}
+.paper-page__top .brand-mark {
+  width: 24px;
+  height: 24px;
+}
+.paper-page__top .wordmark {
+  font-size: 19px;
+}
+.paper-page__top .button {
+  height: 44px;
+}
+.paper-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sm);
+}
+.paper-page__actions .button {
+  flex: 1 1 auto;
+}
+@media (min-width: 480px) {
+  .paper-page__actions .button {
+    flex: 0 0 auto;
+  }
+}
+.copy-status {
+  margin: 0;
+  min-height: 1lh;
+  font-size: 13px;
+  color: var(--fg-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Skeleton blocks shaped like what replaces them. */
+.sk {
+  display: block;
+  border-radius: var(--radius-inner);
+  background: var(--input);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sk {
+    background: linear-gradient(90deg, var(--input) 0%, var(--selection) 50%, var(--input) 100%);
+    background-size: 200% 100%;
+    animation: sk-shimmer 1.4s ease-in-out infinite;
+  }
+}
+@keyframes sk-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.sk--paper {
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  box-shadow:
+    0 0 0 1px var(--paper-ring, transparent),
+    var(--shadow-paper);
+  animation: none;
+}
+.sk-line {
+  height: 14px;
+}

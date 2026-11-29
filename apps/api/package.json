@@ -1,0 +1,32 @@
+{
+  "name": "@clearmoot/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler deploy --dry-run --outdir=dist --env=\"\"",
+    "deploy": "pnpm -F @clearmoot/web build && wrangler deploy --env production",
+    "typecheck": "tsc --noEmit",
+    "types": "wrangler types",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote --env production"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "^0.9.1",
+    "@paralleldrive/cuid2": "^3.3.0",
+    "@clearmoot/shared": "workspace:*",
+    "better-auth": "^1.7.25",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.19",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.163.0"
+  }
+}

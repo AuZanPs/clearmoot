@@ -1,0 +1,115 @@
+.report-page__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.report-page__bar .button {
+  box-shadow: none;
+}
+.report-page .copy-status {
+  margin: 8px 0 0;
+}
+.report-page__paper {
+  margin-top: 16px;
+}
+.report-page__sk {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 28px 24px 40px;
+}
+.report-page__fine {
+  margin: 40px 0 0;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* Receipt photos, lazy loaded, in a square grid that never shifts. */
+.report-receipts {
+  display: grid;
+  gap: 8px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.report-receipts p {
+  margin: 0;
+}
+.report-receipts__grid {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.report-receipts__item {
+  display: grid;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-button);
+}
+.report-receipts__item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  background: var(--input);
+}
+.report-receipts__label {
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.report-receipts__meta {
+  color: var(--fg-muted);
+  font-size: 12px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .report-receipts__item:hover .report-receipts__label {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .report-page {
+    min-height: 0;
+    padding: 0;
+    background: #fff;
+  }
+  .report-page__chrome {
+    display: none !important;
+  }
+  .report-page__paper {
+    margin: 0;
+  }
+  .report-page .paper {
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    max-width: none;
+  }
+  .report-page .paper::after {
+    display: none;
+  }
+  .report-page .paper a {
+    text-decoration: none;
+  }
+  .report-paper section,
+  .report-paper tbody {
+    break-inside: avoid;
+  }
+}

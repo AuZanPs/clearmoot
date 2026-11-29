@@ -1,0 +1,40 @@
+.finish {
+  display: grid;
+  gap: 16px;
+  padding-top: clamp(32px, 8vw, 64px);
+}
+.finish p,
+.finish h1 {
+  margin: 0;
+}
+.finish__live {
+  display: grid;
+  gap: 10px;
+}
+.finish__title {
+  font-size: clamp(28px, 6vw, 36px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.finish__lede {
+  color: var(--fg-muted);
+  font-size: 17px;
+  text-wrap: pretty;
+}
+.finish__status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg-muted);
+}
+.finish__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.finish__actions .button {
+  box-shadow: none;
+}

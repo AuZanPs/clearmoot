@@ -1,0 +1,52 @@
+---
+// The app shell. The Worker serves this file for every page path and React
+// Router takes over in the browser.
+import '../styles/globals.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)" />
+    <title>Clearmoot · Sign-ups, payments, and public reports for community events</title>
+    <meta
+      name="description"
+      content="One link to sign up and pay, a QR ticket for check-in, and a public money report that builds itself from every rupiah in and out. No cut per ticket."
+    />
+    <meta name="application-name" content="Clearmoot" />
+    <meta name="apple-mobile-web-app-title" content="Clearmoot" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Clearmoot" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Clearmoot · Community events, with the money in the clear" />
+    <meta
+      property="og:description"
+      content="Sign-ups, QRIS payments, check-in, and an automatic public money report for communities and small event organizers."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Clearmoot: community events, with the money in the clear."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Clearmoot · Community events, with the money in the clear" />
+    <meta name="twitter:image" content="/og-image.png" />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      import '../main.tsx';
+    </script>
+  </body>
+</html>

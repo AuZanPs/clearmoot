@@ -1,0 +1,196 @@
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Libre Caslon Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/libre-caslon-text.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-latin-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-latin-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-latin-600.woff2') format('woff2');
+}
+
+/* ───────────────────────────────────────────────────────────────
+   PALETTE — monochrome surfaces, ink actions, in two modes.
+   Colour has three jobs only:
+     --lamp      the brand mark and the one hero highlight (a lamp: the money in the clear)
+     --positive  money that arrived, a surplus, a paid seat
+     --error     money that is missing, a deficit, a failure
+   Everything a person operates is ink on paper.
+   ─────────────────────────────────────────────────────────────── */
+:root,
+:root[data-mode='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-deep: #f7f7f8;
+  --fg: #0f1216;
+  --fg-muted: #4f5359;
+  --fg-faint: #6a6d74;
+  --line: #dee0e2;
+  --line-strong: #7e8085;
+  --accent: #0f1216;
+  --accent-strong: #2b2f36;
+  --accent-pressed: #444a52;
+  --on-accent: #ffffff;
+  --selection: #e9eaec;
+  --input: #f1f2f4;
+  --hover: var(--selection);
+  --error: #b53700;
+  --error-soft: color-mix(in oklch, var(--error) 10%, var(--bg));
+  --positive: #1d6b48;
+  --positive-soft: color-mix(in oklch, var(--positive) 10%, var(--bg));
+  --lamp: #c47a00;
+  --lamp-ink: #f5b544;
+  --lamp-soft: #fdf3df;
+  --paper: #fdfdfb;
+  --paper-edge: #e6e4dc;
+  --shadow-paper: 0 1px 0 rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(15 18 22 / 0.18);
+}
+
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --bg: #111316;
+  --bg-elevated: #1a1c20;
+  --bg-deep: #1a1c20;
+  --fg: #f0f2f4;
+  --fg-muted: #b0b4bc;
+  --fg-faint: #91959e;
+  --line: #2b2e33;
+  --line-strong: #6b6f76;
+  --accent: #f0f2f4;
+  --accent-strong: #d5d8dd;
+  --accent-pressed: #b9bdc4;
+  --on-accent: #111316;
+  --selection: #2a2d32;
+  --input: #24262b;
+  --error: #fe825c;
+  --positive: #6fd3a2;
+  --lamp: #f5b544;
+  --lamp-ink: #f5b544;
+  --lamp-soft: #2c2412;
+  --paper: #f6f5f0;
+  --paper-edge: #d9d6cc;
+  --shadow-paper: 0 1px 0 rgb(0 0 0 / 0.3), 0 16px 40px -12px rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode='light']) {
+    color-scheme: dark;
+    --bg: #111316;
+    --bg-elevated: #1a1c20;
+    --bg-deep: #1a1c20;
+    --fg: #f0f2f4;
+    --fg-muted: #b0b4bc;
+    --fg-faint: #91959e;
+    --line: #2b2e33;
+    --line-strong: #6b6f76;
+    --accent: #f0f2f4;
+    --accent-strong: #d5d8dd;
+    --accent-pressed: #b9bdc4;
+    --on-accent: #111316;
+    --selection: #2a2d32;
+    --input: #24262b;
+    --error: #fe825c;
+    --positive: #6fd3a2;
+    --lamp: #f5b544;
+    --lamp-ink: #f5b544;
+    --lamp-soft: #2c2412;
+    --paper: #f6f5f0;
+    --paper-edge: #d9d6cc;
+    --shadow-paper: 0 1px 0 rgb(0 0 0 / 0.3), 0 16px 40px -12px rgb(0 0 0 / 0.6);
+  }
+}
+
+:root {
+  --font-brand: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+  --font-body:
+    Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --xs: 4px;
+  --sm: 8px;
+  --md: 16px;
+  --lg: 24px;
+  --xl: 32px;
+  --2xl: 48px;
+  --3xl: 72px;
+
+  --radius-button: 8px;
+  --radius-chip: 8px;
+  --radius-card: 12px;
+  --radius-hero: 12px;
+  --radius-inner: 6px;
+
+  --ease-out: cubic-bezier(0.2, 0, 0.1, 1);
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+
+  --reading-width: 760px;
+  --grid-width: 1120px;
+  --page-pad: 20px;
+}
+@media (min-width: 900px) {
+  :root {
+    --page-pad: 44px;
+  }
+}
+
+/* ─── Public pages: added tokens (additive; nothing above depends on them) ── */
+:root {
+  --radius-pill: 999px;
+  --radius-paper: 2px;
+  --header-h: 64px;
+  --dur-reveal: 450ms;
+  --ease-rise: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Ink printed on the receipt paper. Fixed: the paper stays light in both modes. */
+  --paper-ink: #17191c;
+  --paper-ink-muted: #55585e;
+  --paper-rule: #a9a9a2;
+  /* A faint ring so light paper keeps a crisp edge on a dark canvas. */
+  --paper-ring: transparent;
+  /* Solid bar material for sticky chrome over scrolling content. */
+  --material-bar: color-mix(in oklch, var(--bg) 90%, transparent);
+}
+@media (min-width: 900px) {
+  :root {
+    --header-h: 72px;
+  }
+}
+:root[data-mode='dark'] {
+  --paper-ring: rgb(255 255 255 / 0.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode='light']) {
+    --paper-ring: rgb(255 255 255 / 0.1);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root {
+    --material-bar: var(--bg);
+  }
+}

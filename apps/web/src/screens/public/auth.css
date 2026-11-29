@@ -1,0 +1,47 @@
+.auth {
+  padding-block: clamp(48px, 9vw, 112px) 24px;
+}
+.auth__inner {
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+}
+.auth__title {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 38px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.auth__lede {
+  margin: 10px 0 28px;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+.auth__form {
+  display: grid;
+  gap: 16px;
+}
+.auth__form .input {
+  font-size: 16px;
+}
+.auth__form .button {
+  margin-top: 4px;
+  box-shadow: none;
+}
+.auth__footer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.auth__footer p {
+  margin: 0;
+}
+.auth__footer p + p {
+  margin-top: 8px;
+}
+.auth__footer a {
+  color: var(--fg);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}

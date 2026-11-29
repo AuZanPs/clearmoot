@@ -1,0 +1,170 @@
+/* The public report receipt. Builds on the .paper classes in base.css; the paper stays
+   light in both modes, like a real printout, so its inks are fixed values. */
+
+.report-paper {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+@media (max-width: 420px) {
+  .report-paper {
+    padding: 22px 16px 30px;
+    font-size: 12.5px;
+  }
+}
+.report-paper p,
+.report-paper h2,
+.report-paper h3,
+.report-paper ul {
+  margin: 0;
+}
+.report-paper ul {
+  padding: 0;
+  list-style: none;
+}
+.report-paper__head {
+  display: grid;
+  gap: 4px;
+}
+.report-paper__event {
+  text-align: center;
+  font-weight: 500;
+  font-size: 14px;
+  margin-top: 4px !important;
+  text-wrap: balance;
+}
+.report-paper__stamp {
+  justify-self: center;
+  margin-top: 8px !important;
+  padding: 2px 8px;
+  border: 1px solid #8a8b85;
+  border-radius: 4px;
+  color: #45484d;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.report-paper__list {
+  display: grid;
+  gap: 2px;
+}
+.report-paper__list .paper__row > :first-child,
+.report-paper__expense .paper__row > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.report-paper__subtotal {
+  margin-top: 8px !important;
+  padding-top: 6px;
+  border-top: 1px solid #d6d5cf;
+}
+.report-paper__none {
+  color: #6a6d74;
+}
+.report-paper__tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid #a9a9a2;
+  border-radius: 3px;
+  color: var(--paper-ink-muted);
+  font-size: 10.5px;
+  line-height: 16px;
+  vertical-align: 1px;
+}
+.report-paper__expense + .report-paper__expense {
+  margin-top: 6px;
+}
+.report-paper__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--paper-ink-muted);
+  font-size: 11.5px;
+}
+.report-paper__meta a {
+  color: var(--paper-ink);
+  text-underline-offset: 2px;
+}
+.report-paper__rule--double {
+  border-top: 3px double #8a8b85;
+}
+.report-paper__balance {
+  display: grid;
+  gap: 4px;
+}
+.report-paper__saldo {
+  font-weight: 600;
+  font-size: 16px;
+  margin-block: 2px !important;
+}
+.report-paper__outcome {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-left: 4px;
+}
+
+/* Budget vs actual: the label gets its own row so three money columns fit at
+   360px wide without scrolling. */
+.report-paper__rab {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+.report-paper__rab th,
+.report-paper__rab td {
+  padding: 0;
+  font-weight: 400;
+}
+.report-paper__rab thead th {
+  text-align: right;
+  color: var(--paper-ink-muted);
+  font-size: 11px;
+  padding-bottom: 4px;
+}
+.report-paper__rab td {
+  text-align: right;
+  white-space: nowrap;
+  padding-bottom: 6px;
+  width: 33.33%;
+}
+.report-paper__rab-label th {
+  text-align: left;
+  font-weight: 500;
+  padding-top: 2px;
+  overflow-wrap: anywhere;
+}
+.report-paper__rab tfoot td,
+.report-paper__rab tfoot th {
+  font-weight: 600;
+}
+.report-paper__rab tfoot .report-paper__rab-label th {
+  border-top: 1px solid #d6d5cf;
+  padding-top: 6px;
+}
+.report-paper__note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.report-paper .paper__foot {
+  display: grid;
+  gap: 2px;
+}
+
+/* The paper keeps its own ink in dark mode; nothing on it follows the page. */
+.report-paper {
+  color: var(--paper-ink);
+}
+.report-paper a {
+  text-underline-offset: 2px;
+}
+.report-paper a:focus-visible {
+  outline: 2px solid var(--paper-ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

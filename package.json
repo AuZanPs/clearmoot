@@ -1,0 +1,26 @@
+{
+  "name": "clearmoot",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @clearmoot/web --filter @clearmoot/api dev",
+    "dev:web": "pnpm -F @clearmoot/web dev",
+    "dev:api": "pnpm -F @clearmoot/api dev",
+    "db:generate": "pnpm -F @clearmoot/api db:generate",
+    "db:migrate:local": "pnpm -F @clearmoot/api db:migrate:local",
+    "build": "pnpm -F @clearmoot/web build && pnpm -F @clearmoot/api build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --if-present run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1",
+    "typescript": "^5.9.3"
+  }
+}

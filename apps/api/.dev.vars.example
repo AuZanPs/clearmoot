@@ -1,0 +1,9 @@
+# Copy to .dev.vars for `wrangler dev`.
+BETTER_AUTH_SECRET=change-me-to-a-long-random-string-of-32-chars
+BETTER_AUTH_URL=http://localhost:5173
+# Encrypts each community's own Midtrans server key at rest (32+ chars).
+DATA_KEY=another-long-random-string-for-encryption-32ch
+# Clearmoot's own Midtrans account, used only for organizer subscriptions.
+# Sandbox keys from dashboard.sandbox.midtrans.com → Settings → Access Keys.
+MIDTRANS_SERVER_KEY=
+MIDTRANS_IS_PRODUCTION=false

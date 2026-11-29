@@ -1,0 +1,246 @@
+/* The public header and footer. The signed-in workspace keeps its own
+   .site-header in base.css; these classes are for public pages only. */
+
+/* ─── Header: one solid sticky bar, the same at rest and on scroll ─── */
+.pub-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.pub-header__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.2vw, 32px);
+  height: var(--header-h, 64px);
+}
+.pub-header .brand {
+  min-height: 44px;
+  border-radius: var(--radius-button);
+  flex: none;
+}
+.pub-header .brand .wordmark {
+  font-size: 21px;
+}
+
+.pub-nav {
+  display: none;
+  align-items: center;
+  gap: clamp(6px, 1.4vw, 20px);
+}
+.pub-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 6px;
+  border-radius: var(--radius-button);
+  color: var(--fg-muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.pub-nav__link.active,
+.pub-nav__link[aria-current='page'] {
+  color: var(--fg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pub-nav__link:hover {
+    color: var(--fg);
+  }
+}
+
+.pub-header__end {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.2vw, 14px);
+  margin-left: auto;
+  min-width: 0;
+}
+.pub-header__theme,
+.pub-header__signin {
+  display: none !important;
+}
+.pub-header .icon-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+}
+.pub-cta {
+  height: 40px;
+  padding-inline: 16px;
+  font-size: 14px;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+.pub-cta__long {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .pub-nav {
+    display: flex;
+    margin-left: 12px;
+  }
+  .pub-header__theme {
+    display: inline-grid !important;
+  }
+  .pub-header__signin {
+    display: inline-flex !important;
+  }
+  .pub-header__menu {
+    display: none !important;
+  }
+  .pub-cta {
+    height: 44px;
+    padding-inline: 20px;
+  }
+  .pub-cta__long {
+    display: inline;
+  }
+  .pub-cta__short {
+    display: none;
+  }
+}
+
+/* ─── Phone menu: a sheet that drops from the bar ─────────────────── */
+.pub-menu {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  max-height: calc(100dvh - var(--header-h, 64px));
+  overflow-y: auto;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.28);
+}
+.pub-menu[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pub-menu:not([hidden]) {
+    animation: pub-menu-in 200ms var(--ease-rise, ease-out);
+  }
+}
+@keyframes pub-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.pub-menu__inner {
+  padding-block: 8px 24px;
+}
+.pub-menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pub-menu__list li + li {
+  border-top: 1px solid var(--line);
+}
+.pub-menu__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: 600 17px/1.2 var(--font-body);
+  letter-spacing: -0.01em;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pub-menu__link svg {
+  width: 20px;
+  height: 20px;
+  color: var(--fg-muted);
+}
+.pub-menu__actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+@media (min-width: 900px) {
+  .pub-menu {
+    display: none !important;
+  }
+}
+
+/* ─── Footer: a flat strip of links, then the credit row ──────────── */
+.pub-footer {
+  margin-top: var(--3xl);
+  border-top: 1px solid var(--line);
+  background: var(--bg-deep);
+  color: var(--fg-muted);
+}
+.pub-footer > .wrap {
+  padding-block: 36px max(32px, env(safe-area-inset-bottom));
+}
+.pub-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 40px;
+}
+.pub-footer__brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 36ch;
+}
+.pub-footer__brand .brand-mark {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+}
+.pub-footer__note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pub-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  margin-inline: -2px;
+}
+.pub-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 2px;
+  border-radius: 4px;
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pub-footer__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+.pub-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.pub-footer__bottom p {
+  margin: 0;
+}

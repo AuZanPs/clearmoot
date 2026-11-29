@@ -1,0 +1,203 @@
+.pricing__head {
+  padding-block: clamp(48px, 9vw, 112px) 40px;
+  text-align: center;
+}
+.pricing__kicker {
+  justify-content: center;
+}
+.pricing__title {
+  max-width: 16ch;
+  margin: 18px auto 0;
+}
+.pricing__lede {
+  max-width: 54ch;
+  margin: 20px auto 0;
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.pricing__toggle {
+  margin-top: 32px;
+  justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.pricing__toggle .tabs {
+  display: inline-flex;
+}
+.pricing__toggle .tabs {
+  border-radius: 999px;
+}
+.pricing__toggle .tab {
+  height: 40px;
+  padding-inline: 18px;
+  border-radius: 999px;
+}
+
+/* Three plans in one bordered sheet, split by hairlines. */
+.pricing__plans {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+@media (min-width: 900px) {
+  .pricing__plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.pricing-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 28px 24px 32px;
+}
+.pricing-plan + .pricing-plan {
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 900px) {
+  .pricing-plan + .pricing-plan {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+.pricing-plan--featured {
+  background: var(--bg-deep);
+}
+.pricing-plan__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+}
+.pricing-plan__name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.pricing-plan__tagline {
+  margin: 0;
+}
+.pricing-plan__price {
+  margin: 20px 0 0;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.pricing-plan__per {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  letter-spacing: 0;
+}
+.pricing-plan__equiv {
+  margin: 6px 0 20px;
+  min-height: 1.45em;
+}
+.pricing-plan__list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+}
+.pricing-plan__list li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.pricing-plan__list svg {
+  margin-top: 3px;
+  color: var(--fg);
+}
+
+.pricing-zero,
+.pricing-compare,
+.pricing-notes {
+  margin-top: 64px;
+}
+.pricing-zero {
+  padding: 24px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  max-width: 820px;
+}
+.pricing-zero p {
+  margin: 8px 0 0;
+}
+.pricing-compare__table {
+  margin-top: 16px;
+}
+.pricing-compare .table th[scope='row'] {
+  font-weight: 500;
+  color: var(--fg);
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  white-space: normal;
+  min-width: 160px;
+}
+.pricing-compare .table tr:last-child th {
+  border-bottom: 0;
+}
+.pricing-compare__cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 20px;
+}
+.pricing-notes dl {
+  margin: 16px 0 0;
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 900px) {
+  .pricing-notes dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}
+.pricing-notes dl > div {
+  padding-block: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.pricing-notes dt {
+  font-weight: 600;
+}
+.pricing-notes dd {
+  margin: 6px 0 0;
+  color: var(--fg-muted);
+  font-size: 15px;
+}
+.pricing-final {
+  margin-top: 72px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.pricing-final__title {
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.pricing-plan .button,
+.pricing-final .button {
+  box-shadow: none;
+}
+.pricing-compare__table:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}

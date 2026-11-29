@@ -1,0 +1,56 @@
+name = "clearmoot-local"
+main = "src/index.ts"
+compatibility_date = "2026-09-03"
+
+# One Worker serves the API under /api/* and the built web app (apps/web/dist)
+# for every other path, with a single-page fallback for React Router.
+[assets]
+directory = "../web/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[observability]
+enabled = true
+
+[dev]
+port = 8787
+
+# Local development reads these from .dev.vars (copy .dev.vars.example).
+# Unset Midtrans keys only disable checkout; everything else works.
+[vars]
+APP_URL = "http://localhost:5173"
+
+# ─── D1: every table ──────────────────────────────────────────────────────
+# Local `wrangler dev` keeps its own SQLite file under .wrangler/. Apply
+# migrations with `pnpm db:migrate:local`. The id is a placeholder locally.
+[[d1_databases]]
+binding = "DB"
+database_name = "clearmoot-local"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "drizzle"
+
+# ─── R2: receipt photos and transfer proofs ───────────────────────────────
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "clearmoot-uploads-local"
+
+# ─── Production ───────────────────────────────────────────────────────────
+# Create the D1 database and R2 bucket in your Cloudflare account, paste the
+# database id below, set the secrets with `wrangler secret put … --env
+# production`, then `pnpm -F @clearmoot/api deploy`.
+[env.production]
+name = "clearmoot"
+
+[env.production.vars]
+APP_URL = "https://clearmoot.com"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "clearmoot"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "drizzle"
+
+[[env.production.r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "clearmoot-uploads"

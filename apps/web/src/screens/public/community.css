@@ -1,0 +1,89 @@
+.community {
+  padding-block: clamp(40px, 8vw, 96px) 24px;
+}
+.community__name {
+  margin: 12px 0 0;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.community__bio {
+  margin: 14px 0 0;
+  max-width: 60ch;
+  color: var(--fg-muted);
+  font-size: 17px;
+  white-space: pre-wrap;
+}
+.community__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 20px;
+}
+.community__tools .button {
+  height: 44px;
+  box-shadow: none;
+}
+.community__section {
+  margin-top: 48px;
+  display: grid;
+  gap: 16px;
+}
+.community__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.community__row {
+  min-height: 72px;
+}
+.community__date {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  line-height: 1.1;
+}
+.community__day {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.community__month {
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+.community__list .list-row__title,
+.community__list .list-row__meta {
+  display: block;
+}
+.community__list .list-row__meta {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.community__side {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.community__price {
+  font-weight: 600;
+}
+.community__arrow {
+  color: var(--fg-faint);
+}
+@media (max-width: 420px) {
+  .community__arrow {
+    display: none;
+  }
+}
