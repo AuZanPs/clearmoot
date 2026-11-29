@@ -5,8 +5,7 @@
     "jsx": "react-jsx",
     "jsxImportSource": "react",
     "types": ["astro/client", "node"],
-    "baseUrl": ".",
-    "paths": { "@/*": ["src/*"] },
+    "paths": { "@/*": ["./src/*"] },
     "noEmit": true
   },
   "include": ["src"]
