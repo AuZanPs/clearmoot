@@ -13,6 +13,7 @@
     "dev:api": "pnpm -F @clearmoot/api dev",
     "db:generate": "pnpm -F @clearmoot/api db:generate",
     "db:migrate:local": "pnpm -F @clearmoot/api db:migrate:local",
+    "db:migrate:remote": "pnpm -F @clearmoot/api db:migrate:remote",
     "build": "pnpm -F @clearmoot/web build && pnpm -F @clearmoot/api build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r --if-present run test",

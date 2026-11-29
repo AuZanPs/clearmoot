@@ -93,7 +93,7 @@ Nothing here has been created in a Cloudflare account yet.
    `BETTER_AUTH_URL=https://your-domain`, `DATA_KEY`, `MIDTRANS_SERVER_KEY`,
    `MIDTRANS_IS_PRODUCTION`). Update `APP_URL` under
    `[env.production.vars]`.
-4. `pnpm db:migrate:remote` from `apps/api`.
+4. `pnpm db:migrate:remote`.
 5. `pnpm -F @clearmoot/api deploy` builds the web app and deploys the Worker.
 6. Point your domain at the Worker in the Cloudflare dashboard.
 
